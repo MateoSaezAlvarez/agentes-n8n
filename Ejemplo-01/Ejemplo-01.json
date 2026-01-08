@@ -1,0 +1,96 @@
+{
+  "name": "Ejemplo-01",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1mgrVbkpI0Z1HTNfNuVUbytP8fOvbBZuFpOSAd5Azowc",
+          "mode": "list",
+          "cachedResultName": "data-n8n-ejemplo-01",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mgrVbkpI0Z1HTNfNuVUbytP8fOvbBZuFpOSAd5Azowc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Hoja 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1mgrVbkpI0Z1HTNfNuVUbytP8fOvbBZuFpOSAd5Azowc/edit#gid=0"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        -896
+      ],
+      "id": "94d0afe1-723f-4574-b580-365a55d2b82d",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "KFWw5mlYpE2pjB82",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.Correo }}",
+        "subject": "=Bienvenid@,  {{ $json.Nombre }}",
+        "emailType": "text",
+        "message": "=Hola D/Dña {{ $json.Nombre }}.\n\nEste es un mensaje de bienvenida para {{ $json.Correo }}.\nAhora eres una parte importante de nuestra empresa como {{ $json.Tipo }}.\n\nUn cordial saludo,\nRRHH",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        -896
+      ],
+      "id": "8fcf8beb-eda1-4d47-b210-e4407c995373",
+      "name": "Send a message",
+      "webhookId": "c48c2a85-9acb-4436-ab9f-49a6342e1f32",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "b1FZ5Oi5oIwwoXw9",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "1e02e73a-fbb9-45f0-b6dc-e08aeb7ccad2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "09d36b3ba65a928ffea00308fd058e780deb31751be4d1199ff586bdd105f6cc"
+  },
+  "id": "ozZ3tsWEjvRuj5iJJmQzB",
+  "tags": []
+}
